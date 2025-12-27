@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo de Adivinhação</title>
+</head>
+
+<body>
+    <h1>Jogo de Adivinhação</h1>
+    <p>Tente adivinhar o número entre 1 e 10!</p>
+
+    <input type="number" id="palpite" placeholder="Digite seu palpite" min="1" max="10">
+    <button onclick="verificar()">Enviar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        const numeroSecreto = Math.floor(Math.random() * 10) + 1;
+        let tentativas = 0;
+
+        function verificar() {
+            const palpite = parseInt(document.getElementById("palpite").value);
+            tentativas++;
+
+            if (isNaN(palpite)) {
+                document.getElementById("resultado").innerText = "Digite um número válido!";
+                return;
+            }
+
+            if (palpite === numeroSecreto) {
+                document.getElementById("resultado").innerText =
+                    🎉 Parabéns! Você acertou em ${ tentativas } tentativas.;
+            } else if (palpite < numeroSecreto) {
+                document.getElementById("resultado").innerText = "📈 O número secreto é maior.";
+            } else {
+                document.getElementById("resultado").innerText = "📉 O número secreto é menor.";
+            }
+        }
+    </script>
+</body>
+<h1>Teste de Commit</h1>
+
+</html>
